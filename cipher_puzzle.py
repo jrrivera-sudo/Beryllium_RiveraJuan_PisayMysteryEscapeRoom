@@ -1,4 +1,6 @@
-class CipherPuzzle:
+from escape_puzzle import EscapePuzzle
+
+class CipherPuzzle(EscapePuzzle):
     def __init__(self):
         super().__init__("Cipher Puzzle", "PISAY")
 
@@ -13,7 +15,7 @@ class CipherPuzzle:
         if self.is_locked_out():
             return False
 
-        user_answer = user_answer.upper()
+        user_answer = user_answer.strip().upper()
         if self.is_correct_answer(user_answer):
             self.mark_solved()
             return True

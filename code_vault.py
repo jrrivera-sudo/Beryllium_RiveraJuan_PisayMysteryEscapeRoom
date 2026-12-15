@@ -1,4 +1,6 @@
-class CodeVault:
+from escape_puzzle import EscapePuzzle
+
+class CodeVault(EscapePuzzle):
     def __init__(self):
         super().__init__("Final Security Lock", "5152")
 
@@ -13,12 +15,12 @@ class CodeVault:
     def check_answer(self, user_answer):
         if self.is_locked_out():
             return False
-        user_answer = str(user_answer)
-        if len(user_answer) != 4:
+        user_answer = str(user_answer.strip())
+        if len(user_answer) != 4 or not user_answer.isdigit():
                 print("Invalid input. Please enter a four-digit code.")
                 self.record_attempt()
                 return False
-        if self.is_correct_answer(self, user_answer):
+        if self.is_correct_answer(user_answer):
             self.mark_solved()
             return True
         else:

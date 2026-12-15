@@ -11,7 +11,7 @@ class EscapePuzzle(ABC):
 
 
     def get_status(self):
-        print(f"{self.puzzle_name}: {'Solved' if self.__solved else 'Not solved's}")
+        return self.__solved
 
     def get_attempts(self):
         return self.__attempts
@@ -23,7 +23,8 @@ class EscapePuzzle(ABC):
         self.__solved = True
 
     def record_attempt(self):
-        self.__attempts += 1
+        if self.__attempts < 3:
+            self.__attempts += 1
 
     def is_locked_out(self):
         return self.__attempts >= 3
